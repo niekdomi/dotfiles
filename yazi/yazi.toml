@@ -3,6 +3,11 @@ prepend_fetchers = [
   { id = "git", url = "*", run = "git", group = "none" },
   { id = "git", url = "*/", run = "git", group = "none" }
 ]
+# Route image previews through Neovim when running inside yazi.nvim.
+# Falls back to yazi's built-in previewer in a normal terminal.
+prepend_previewers = [
+  { mime = "image/*", run = "nvim-image" },
+]
 
 [mgr]
 linemode = "rtime"
@@ -18,12 +23,13 @@ papers = [{ run = "papers %s", orphan = true, desc = "Papers" }]
 firefox = [{ run = "firefox %s", orphan = true, desc = "Firefox" }]
 unzip = [
   { run = '''
-    dir="$(dirname "$1")"
-    base="$(basename "${1%.*}")"
+    f="%s"
+    dir="$(dirname "$f")"
+    base="$(basename "${f%.*}")"
     dest="$dir/$base"
     i=1
     while [ -e "$dest" ]; do dest="$dir/${base}_$((i++))"; done
-    unzip "$1" -d "$dest"
+    unzip "$f" -d "$dest"
 ''', for = "unix", desc = "Extract here" }
 ]
 reveal_dir = [{ run = 'xdg-open "%d"', desc = "Reveal in Explorer" }]

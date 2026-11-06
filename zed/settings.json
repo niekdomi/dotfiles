@@ -47,7 +47,24 @@
 //   - Image preview
 
 {
+  "code_lens": "on",
+  "cli_default_open_behavior": "existing_window",
+  "jupyter": {
+    "enabled": true
+  },
+
   // Updating with package manager
+  "agent_servers": {
+    "claude-acp": {
+      "type": "registry"
+    }
+  },
+  "diff_view_style": "split",
+  "prettier": {
+    "allowed": true
+  },
+  "line_ending": "prefer_lf",
+  "format_on_save": "on",
   "auto_update": false,
 
   // Auto-install extensions
@@ -62,11 +79,11 @@
     "latex": true,
     "lua": true,
     "toml": true,
-    "xml": true,
+    "xml": true
   },
 
   "session": {
-    "trust_all_worktrees": true,
+    "trust_all_worktrees": true
   },
 
   // ╭──────────────────────────────────────────────────────────╮
@@ -74,7 +91,7 @@
   // ╰──────────────────────────────────────────────────────────╯
   "telemetry": {
     "diagnostics": false,
-    "metrics": false,
+    "metrics": false
   },
 
   // ╭──────────────────────────────────────────────────────────╮
@@ -82,46 +99,46 @@
   // ╰──────────────────────────────────────────────────────────╯
   "collaboration_panel": {
     "dock": "left",
-    "button": true,
+    "button": true
   },
   "git_panel": {
     "dock": "left",
-    "tree_view": true,
+    "tree_view": true
   },
   "gutter": {
     "folds": false,
-    "min_line_number_digits": 3,
+    "min_line_number_digits": 3
     // "runnables": false
   },
   "outline_panel": {
     "button": false,
-    "dock": "right",
+    "dock": "right"
   },
   "project_panel": {
+    "folder_indicator": "chevron",
     "dock": "left",
     // "auto_reveal_entries": false,
-    "folder_icons": false,
     "hide_root": true,
     "indent_size": 25,
-    "sticky_scroll": false,
+    "sticky_scroll": false
   },
   "status_bar": {
-    "line_endings_button": true,
+    "line_endings_button": true
   },
   "tab_bar": {
     "show": true,
-    "show_nav_history_buttons": false,
+    "show_nav_history_buttons": false
   },
   "tabs": {
     "git_status": true,
-    "file_icons": true,
+    "file_icons": true
   },
   "title_bar": {
-    "show_branch_status_icon": true,
+    "show_branch_status_icon": true
   },
   "toolbar": {
     "breadcrumbs": false,
-    "quick_actions": false,
+    "quick_actions": false
   },
   "zoomed_padding": false,
 
@@ -136,16 +153,15 @@
       "enabled": true,
       "update_debounce_ms": 150,
       "padding": 2,
-      "max_severity": "warning",
-    },
+      "max_severity": "warning"
+    }
   },
-  "format_on_save": "on",
   "git": {
     "inline_blame": {
       "enabled": true,
       "delay_ms": 1000,
-      "show_commit_summary": true,
-    },
+      "show_commit_summary": true
+    }
   },
   "hide_mouse": "on_typing_and_action",
   "inline_code_actions": false,
@@ -162,16 +178,16 @@
   "cursor_blink": false,
   // "scroll_beyond_last_line": "off",
   "scrollbar": {
-    "show": "never",
+    "show": "never"
   },
   "vim": {
     "toggle_relative_line_numbers": true,
     "highlight_on_yank_duration": 0,
-    "use_smartcase_find": true,
+    "use_smartcase_find": true
   },
   "which_key": {
     "enabled": true,
-    "delay_ms": 500,
+    "delay_ms": 500
   },
 
   // ╭──────────────────────────────────────────────────────────╮
@@ -180,13 +196,13 @@
   "ui_font_size": 15,
   "buffer_font_size": 13.5,
   "buffer_line_height": {
-    "custom": 1.4,
+    "custom": 1.4
   },
   "buffer_font_weight": 350.0,
 
   "buffer_font_family": ".ZedMono",
   "buffer_font_features": {
-    "ss19": true,
+    "ss19": true
   },
 
   // ╭──────────────────────────────────────────────────────────╮
@@ -194,19 +210,27 @@
   // ╰──────────────────────────────────────────────────────────╯
   "theme": {
     "light": "Catppuccin Latte",
-    "dark": "Catppuccin Mocha",
+    "dark": "Catppuccin Mocha"
   },
   "icon_theme": {
     "light": "Catppuccin Latte",
-    "dark": "Catppuccin Mocha",
+    "dark": "Catppuccin Mocha"
   },
 
   // ╭──────────────────────────────────────────────────────────╮
   // │ Assistant                                                │
   // ╰──────────────────────────────────────────────────────────╯
   "agent": {
-    "sidebar_side": "right",
-    "dock": "right",
+    "default_model": {
+      "provider": "zed.dev",
+      "model": "claude-sonnet-5",
+      "enable_thinking": true,
+      "effort": "high"
+    },
+    "threads_sidebar": {
+      "position": "right"
+    },
+    "dock": "right"
   },
   "disable_ai": false,
 
@@ -217,14 +241,14 @@
     "dock": "bottom",
     "line_height": "standard",
     "toolbar": {
-      "breadcrumbs": false,
+      "breadcrumbs": false
     },
     "font_family": "CaskaydiaCove Nerd Font Mono",
     "font_features": {
-      "ss19": true,
+      "ss19": true
     },
     "font_size": 14,
-    "font_weight": 360,
+    "font_weight": 360
   },
 
   // ╭──────────────────────────────────────────────────────────╮
@@ -238,14 +262,14 @@
           "run",
           "--output.json.path=stdout",
           "--show-stats=false",
-          "--fix",
-        ],
-      },
+          "--fix"
+        ]
+      }
     },
     "gopls": {
       "initialization_options": {
         "analyses": {
-          "unusedparams": true,
+          "unusedparams": true
         },
         "gofumpt": true,
         "staticcheck": true,
@@ -257,9 +281,9 @@
           "constantValues": true,
           "functionTypeParameters": true,
           "parameterNames": true,
-          "rangeVariableTypes": true,
-        },
-      },
+          "rangeVariableTypes": true
+        }
+      }
     },
     "texlab": {
       "settings": {
@@ -270,28 +294,22 @@
             // "executable": "tectonic",
             // "args": ["-Z", "shell-escape", "%f"]
             "executable": "pdflatex",
-            "args": ["--shell-escape", "%f"],
-          },
+            "args": ["--shell-escape", "%f"]
+          }
         },
         "forwardSearch": {
           "executable": "zathura",
-          "args": [
-            "--synctex-forward",
-            "%l:1:%f",
-            "-x",
-            "zed %%{input}:%%{line}",
-            "%p",
-          ],
-        },
-      },
+          "args": ["--synctex-forward", "%l:1:%f", "-x", "zed %%{input}:%%{line}", "%p"]
+        }
+      }
     },
     "tinymist": {
       "settings": {
         "formatterMode": "typstyle",
         "formatterPrintWidth": 80,
-        "formatterProseWrap": true,
-      },
-    },
+        "formatterProseWrap": true
+      }
+    }
   },
 
   // ╭──────────────────────────────────────────────────────────╮
@@ -299,23 +317,23 @@
   // ╰──────────────────────────────────────────────────────────╯
   "languages": {
     "Go": {
-      "language_servers": ["gopls", "golangci-lint"],
+      "language_servers": ["gopls", "golangci-lint"]
     },
     "LaTeX": {
       "formatter": {
         "external": {
           "command": "latexindent",
-          "arguments": ["-m", "-rv", "-l"],
-        },
-      },
+          "arguments": ["-m", "-rv", "-l"]
+        }
+      }
     },
     "Lua": {
       "formatter": {
         "external": {
           "command": "stylua",
-          "arguments": ["--stdin-filepath", "{buffer_path}", "-"],
-        },
-      },
+          "arguments": ["--stdin-filepath", "{buffer_path}", "-"]
+        }
+      }
     },
     "Python": {
       "language_servers": ["ty", "ruff"],
@@ -324,11 +342,11 @@
         { "code_action": "source.fixAll.ruff" },
         {
           "language_server": {
-            "name": "ruff",
-          },
-        },
-      ],
-    },
+            "name": "ruff"
+          }
+        }
+      ]
+    }
   },
 
   // Italic fix
@@ -336,122 +354,122 @@
     "border.variant": "#00000000", // Remove border color
     "syntax": {
       "attribute": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "boolean": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "comment": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "comment.doc": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "constant": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "constructor": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "embedded": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "emphasis": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "emphasis.strong": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "enum": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "function": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "hint": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "keyword": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "label": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "link_text": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "link_uri": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "number": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "operator": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "predictive": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "preproc": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "primary": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "property": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "punctuation": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "punctuation.bracket": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "punctuation.delimiter": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "punctuation.list_marker": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "punctuation.special": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "string": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "string.escape": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "string.regex": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "string.special": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "string.special.symbol": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "tag": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "text.literal": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "title": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "type": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "variable": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "variable.special": {
-        "font_style": "italic",
+        "font_style": "italic"
       },
       "variant": {
-        "font_style": "italic",
-      },
-    },
-  },
+        "font_style": "italic"
+      }
+    }
+  }
 }

@@ -6,11 +6,11 @@ promptToReturnFromSubprocess: false
 os:
   editPreset: "nvim"
 git:
-  pagers:
+  diffRenderers:
     - colorArg: always
       # Lazygit has a bug that it will always pass dark to the pager. This bash script is a workaround.
       # Tracking issue:  https://github.com/jesseduffield/lazygit/issues/4550
-      pager: ~/.config/lazygit/dark-light.sh --paging=never --side-by-side --syntax-theme=ansi
+      command: ~/.config/lazygit/dark-light.sh --paging=never --side-by-side --syntax-theme=ansi
 gui:
   showCommandLog: false
   nerdFontsVersion: "3"

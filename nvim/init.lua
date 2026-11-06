@@ -161,7 +161,8 @@ vim.pack.add({
 
     -- Others
     { src = "https://github.com/b0o/SchemaStore.nvim" },
-    { src = "https://github.com/Exafunction/windsurf.nvim" },
+    { src = "https://github.com/zbirenbaum/copilot.lua" },
+    { src = "https://github.com/greggh/claude-code.nvim" },
     { src = "https://github.com/MagicDuck/grug-far.nvim" },
     { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
     { src = "https://github.com/catppuccin/nvim" },
@@ -189,6 +190,7 @@ require("plugins.cmp")
 require("plugins.flash")
 require("plugins.formatter")
 require("plugins.lspconfig")
+require("plugins.copilot")
 require("plugins.lualine")
 require("plugins.scroll")
 require("plugins.telescope")
@@ -208,7 +210,7 @@ require("better_escape").setup({
     },
 })
 
--- Stub out "cmp" module for windsurf.nvim & dressing.nvim (expects nvim-cmp, but blink.cmp is used)
+-- Stub out "cmp" module for dressing.nvim (expects nvim-cmp, but blink.cmp is used)
 package.preload["cmp"] = function()
     local noop = function() end
     return {
@@ -217,21 +219,10 @@ package.preload["cmp"] = function()
         setup = { buffer = noop },
     }
 end
-require("codeium").setup({
-    enable_cmp_source = false,
-    virtual_text = {
-        enabled = true,
-        default_filetype_enabled = true,
-        idle_delay = 75,
 
-        key_bindings = {
-            accept = "<C-f>",
-            accept_word = "<C- >",
-            accept_line = false,
-            clear = "<C-x>",
-            next = "<C-.>",
-            prev = "<C-,>",
-        },
+require("claude-code").setup({
+    window = {
+        position = "vertical",
     },
 })
 
@@ -324,4 +315,11 @@ require("yazi").setup({
     keymaps = {
         cycle_open_buffers = false,
     },
+    forwarded_dds_events = { "nvim-cycle-buffer", "nvim-image" },
+    hooks = {
+        yazi_opened = function(_, buffer, _) require("yazi_img").attach(buffer) end,
+        yazi_closed_successfully = function() require("yazi_img").detach() end,
+    },
 })
+
+require("yazi_img")

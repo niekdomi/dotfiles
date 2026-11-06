@@ -38,28 +38,11 @@ local function selectionCount()
 end
 
 --------------------------------------------------------------------------------
--- Codeium Status & Refresh
+-- Copilot Status
 --------------------------------------------------------------------------------
-local ok_codeium, codeium = pcall(require, "codeium.virtual_text")
----@cast codeium any
-
--- Check if Codeium plugin is loaded, fallback if not
-local function codeiumStatus()
-    if ok_codeium and codeium.status_string then
-        return codeium.status_string()
-    end
+local ok_copilot, copilot = pcall(require, "plugins.copilot")
+local copilotStatus = ok_copilot and copilot.status or function()
     return ""
-end
-
--- Set up Codeium statusbar refresh
-if ok_codeium and codeium.set_statusbar_refresh then
-    codeium.set_statusbar_refresh(function()
-        local ok_lualine, lualine = pcall(require, "lualine")
-        ---@cast lualine any
-        if ok_lualine then
-            lualine.refresh()
-        end
-    end)
 end
 
 --------------------------------------------------------------------------------
@@ -78,7 +61,7 @@ require("lualine").setup({
         lualine_c = { "lsp_status" },
         lualine_x = {},
         lualine_y = {
-            codeiumStatus,
+            copilotStatus,
             "filetype",
             "fileformat",
             "progress",

@@ -45,6 +45,7 @@ vim.lsp.enable({
     "oxlint",
     "ruff",
     "rust_analyzer",
+    "slint-lsp",
     "tinymist",
     "tombi",
     "ts_ls",
@@ -214,6 +215,11 @@ vim.lsp.config("rust_analyzer", {
     root_markers = { "Cargo.toml", ".git" },
 })
 
+vim.lsp.config("slint-lsp", {
+    cmd = { "slint-lsp" },
+    filetypes = { "slint" },
+})
+
 vim.lsp.config("tinymist", {
     cmd = { "tinymist" },
     filetypes = { "typst" },
@@ -281,6 +287,37 @@ vim.lsp.config("zls", {
 --------------------------------------------------------------------------------
 
 local float_opts = { border = "rounded", max_width = 70 }
+
+local function reflow_markdown(lines)
+    local out, in_fence = {}, false ---@type string[], boolean
+    for _, line in ipairs(lines) do
+        if line:match("^```") then
+            in_fence = not in_fence
+        end
+        local prev = out[#out]
+        local function prose(l)
+            return l ~= ""
+                and not l:match("^[%s#>|`*+%-=_]") -- indent, heading, quote, table, fence, list, rule
+                and not l:match("^%d+[.)]%s") -- numbered list
+                and not l:find("|", 1, true) -- pipe table row
+        end
+        if not in_fence and prev and prose(prev) and prose(line) then
+            out[#out] = prev:gsub("%s+$", "") .. " " .. line
+        else
+            out[#out + 1] = line
+        end
+    end
+    return out
+end
+
+local open_floating_preview = vim.lsp.util.open_floating_preview
+---@diagnostic disable-next-line: duplicate-set-field
+vim.lsp.util.open_floating_preview = function(contents, syntax, opts)
+    if syntax == "markdown" then
+        contents = reflow_markdown(contents)
+    end
+    return open_floating_preview(contents, syntax, opts)
+end
 
 vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(args)

@@ -115,6 +115,8 @@
       "space f p": "projects::OpenRecent",
       // Search files
       "space f f": "file_finder::Toggle",
+      // Search content
+      "space f c": "text_finder::Toggle",
       // Switch tab
       "space s t": "tab_switcher::ToggleAll",
 
