@@ -38,14 +38,6 @@ local function selectionCount()
 end
 
 --------------------------------------------------------------------------------
--- Copilot Status
---------------------------------------------------------------------------------
-local ok_copilot, copilot = pcall(require, "plugins.copilot")
-local copilotStatus = ok_copilot and copilot.status or function()
-    return ""
-end
-
---------------------------------------------------------------------------------
 -- Lualine
 --------------------------------------------------------------------------------
 require("lualine").setup({
@@ -61,7 +53,6 @@ require("lualine").setup({
         lualine_c = { "lsp_status" },
         lualine_x = {},
         lualine_y = {
-            copilotStatus,
             "filetype",
             "fileformat",
             "progress",
