@@ -15,22 +15,22 @@ vim.filetype.add({
 -- ╭──────────────────────────────────────────────────────────╮
 -- │ Options                                                  │
 -- ╰──────────────────────────────────────────────────────────╯
-local o = vim.opt
+local o, opt = vim.o, vim.opt
 
 o.clipboard = "unnamedplus"
 -- o.cmdheight = 0
 o.cursorline = true
 o.expandtab = true
-o.fillchars = { eob = " " }
+opt.fillchars = { eob = " " }
 o.list = true
-o.listchars = { leadmultispace = "│   ", leadtab = "│ ", tab = "  " }
+opt.listchars = { leadmultispace = "│   ", leadtab = "│ ", tab = "  " }
 o.ignorecase = true
 o.linebreak = true -- Break whole word
 o.number = true
 o.relativenumber = true
 o.shiftwidth = 4
-o.shortmess:append("I")
-o.shortmess:append("S")
+opt.shortmess:append("I")
+opt.shortmess:append("S")
 o.signcolumn = "yes"
 o.smartcase = true
 o.splitbelow = true
@@ -45,7 +45,7 @@ vim.api.nvim_create_autocmd({ "BufWinEnter", "OptionSet" }, {
     callback = function()
         local sw = vim.api.nvim_get_option_value("shiftwidth", { buf = 0 }) --[[@as integer]]
         if sw == 0 then
-            sw = vim.o.shiftwidth
+            sw = o.shiftwidth
         end
         vim.opt_local.listchars = {
             leadmultispace = "│" .. string.rep(" ", sw - 1),
@@ -181,7 +181,7 @@ vim.pack.add({
 -- ╭──────────────────────────────────────────────────────────╮
 -- │ Configurations                                           │
 -- ╰──────────────────────────────────────────────────────────╯
-vim.cmd.colorscheme("catppuccin-mocha")
+vim.api.nvim_command("colorscheme catppuccin-mocha")
 
 require("theme")
 require("venv")
@@ -294,6 +294,7 @@ require("nvim-autopairs").setup()
 
 require("nvim-surround").setup()
 
+---@diagnostic disable-next-line: undefined-field (plugin annotates its module without setup)
 require("render-markdown").setup({
     code = {
         border = "thin",

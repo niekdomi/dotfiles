@@ -2,7 +2,8 @@ local M = {}
 
 local group = vim.api.nvim_create_augroup("image", { clear = true })
 local cell_ratio = 2 -- terminal cell height / width
-local img, buf
+local img ---@type integer? active image id
+local buf ---@type integer? terminal buffer running yazi
 
 local function png_size(data)
     if #data < 24 or data:sub(1, 8) ~= "\137PNG\r\n\26\n" then

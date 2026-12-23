@@ -1,10 +1,20 @@
 local ns = vim.api.nvim_create_namespace("whitespace")
 local block = vim.keycode("<C-v>")
-local sel
+---@class SelectionInfo
+---@field mode string
+---@field top integer
+---@field bot integer
+---@field first integer
+---@field last integer
+---@field left integer
+---@field right number
+
+local sel ---@type SelectionInfo?
 
 -- catppuccin's `Whitespace` fg equals the `Visual` bg, so it can't be used here
 vim.api.nvim_set_hl(0, "SelectionWhitespace", { link = "NonText", default = true })
 
+---@return SelectionInfo?
 local function get_selection()
     local mode = vim.fn.mode()
     if mode ~= "v" and mode ~= "V" and mode ~= block then
@@ -12,7 +22,8 @@ local function get_selection()
     end
 
     local a, b = vim.fn.getpos("v"), vim.fn.getpos(".")
-    local va, vb = vim.fn.virtcol(vim.list_slice(a, 2), true), vim.fn.virtcol(vim.list_slice(b, 2), true)
+    local va = vim.fn.virtcol(vim.list_slice(a, 2), true) --[[@as [integer, integer] ]]
+    local vb = vim.fn.virtcol(vim.list_slice(b, 2), true) --[[@as [integer, integer] ]]
     if a[2] > b[2] or (a[2] == b[2] and a[3] > b[3]) then
         a, b = b, a
     end
@@ -36,15 +47,19 @@ vim.api.nvim_set_decoration_provider(ns, {
 
     on_line = function(_, _, buf, row)
         local lnum = row + 1
-        if lnum < sel.top or lnum > sel.bot then
+        if not sel or lnum < sel.top or lnum > sel.bot then
             return
         end
 
         local line = vim.api.nvim_buf_get_lines(buf, row, row + 1, false)[1]
+        if not line then
+            return
+        end
         local from = sel.mode == "v" and lnum == sel.top and sel.first or 1
         local to = sel.mode == "v" and lnum == sel.bot and sel.last or math.huge
 
         for col in line:gmatch("()[ \t]") do
+            ---@cast col integer
             if col > to then
                 break
             end

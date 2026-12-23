@@ -40,6 +40,7 @@ end
 --------------------------------------------------------------------------------
 -- Lualine
 --------------------------------------------------------------------------------
+---@diagnostic disable-next-line: undefined-field (lualine module is unannotated)
 require("lualine").setup({
     options = {
         theme = "auto",

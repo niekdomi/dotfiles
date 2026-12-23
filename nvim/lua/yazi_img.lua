@@ -8,8 +8,9 @@ local cell --- @type { w: integer, h: integer }? host terminal cell size in px
 local function query_cell()
     pcall(vim.tty.request, "\027[16t", { timeout = 500 }, function(resp)
         local h, w = resp:match("^\027%[6;(%d+);(%d+)t$")
-        if h and w and tonumber(w) > 0 and tonumber(h) > 0 then
-            cell = { w = tonumber(w), h = tonumber(h) }
+        local wn, hn = tonumber(w), tonumber(h)
+        if wn and hn and wn > 0 and hn > 0 then
+            cell = { w = math.floor(wn), h = math.floor(hn) }
             return true
         end
     end)
@@ -96,6 +97,7 @@ local function draw(raw)
     if not read_ok then
         return
     end
+    ---@cast data string
 
     if not ev.w or not ev.h or ev.w < 1 or ev.h < 1 then
         M.clear()
