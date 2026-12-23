@@ -185,6 +185,7 @@ vim.cmd.colorscheme("catppuccin-mocha")
 
 require("theme")
 require("venv")
+require("whitespace")
 
 require("plugins.cmp")
 require("plugins.flash")
@@ -317,9 +318,9 @@ require("yazi").setup({
     },
     forwarded_dds_events = { "nvim-cycle-buffer", "nvim-image" },
     hooks = {
-        yazi_opened = function(_, buffer, _) require("yazi_img").attach(buffer) end,
-        yazi_closed_successfully = function() require("yazi_img").detach() end,
+        yazi_opened = function(_, buffer, _) require("image").attach(buffer) end,
+        yazi_closed_successfully = function() require("image").detach() end,
     },
 })
 
-require("yazi_img")
+require("image")

@@ -3,6 +3,7 @@ require("mason-tool-installer").setup({
         "bash-language-server",
         "clang-format",
         "clangd",
+        "clice",
         "codebook",
         "css-lsp",
         "emmylua_ls",
@@ -33,7 +34,8 @@ require("mason-tool-installer").setup({
 -- NOTE: All servers must be added to the list to enable them
 vim.lsp.enable({
     "bashls",
-    "clangd",
+    -- "clangd",
+    "clice",
     -- "codebook",
     "cssls",
     "emmylua_ls",
@@ -62,6 +64,12 @@ vim.lsp.config("bashls", {
 vim.lsp.config("codebook", {
     cmd = { "codebook-lsp", "serve" },
     root_markers = { "codebook.toml", ".codebook.toml", ".git" },
+})
+
+vim.lsp.config("clice", {
+    cmd = { "clice", "serve" },
+    filetypes = { "c", "cpp", "cppm", "cuda", "cxx" },
+    root_markers = { "clice.toml", ".git" },
 })
 
 vim.lsp.config("clangd", {

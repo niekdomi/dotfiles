@@ -1,18 +1,9 @@
-local function find_venv()
-    local cwd = vim.fn.getcwd()
-    local path = cwd
-    while path ~= "/" do
-        local venv = path .. "/.venv"
-        if vim.fn.isdirectory(venv) == 1 then
-            return venv
-        end
-        path = vim.fn.fnamemodify(path, ":h")
-    end
-end
+local is_win = vim.fn.has("win32") == 1
 
-local venv = find_venv()
+local venv = vim.fs.find(".venv", { upward = true, type = "directory", path = vim.fn.getcwd() })[1]
 if venv then
+    local bin = venv .. (is_win and "/Scripts" or "/bin")
     vim.env.VIRTUAL_ENV = venv
-    vim.env.PATH = venv .. "/bin:" .. vim.env.PATH
-    vim.g.python3_host_prog = venv .. "/bin/python"
+    vim.env.PATH = bin .. (is_win and ";" or ":") .. vim.env.PATH
+    vim.g.python3_host_prog = bin .. (is_win and "/python.exe" or "/python")
 end
